@@ -1,8 +1,7 @@
     public List<NLPNode> getArgumentCandidateList(NLPNode[] nodes, int predicateID)
     {
         NLPNode head, curr = nodes[predicateID];
-        List<NLPNode> list = new ArrayList<>();
-        list.addAll(curr.getSubNodeList());
+        List<NLPNode> list = curr.getSubNodeList();
         head = curr.getDependencyHead();
         while (head != null){
             for (NLPNode node : head.getDependentList()) {
