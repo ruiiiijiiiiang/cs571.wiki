@@ -1,15 +1,15 @@
     public List<NLPNode> getArgumentCandidateList(NLPNode[] nodes, int predicateID)
     {
-        NLPNode head, curr = nodes[predicateID];
+        NLPNode ancestor, curr = nodes[predicateID];
         List<NLPNode> list = curr.getSubNodeList();
-        head = curr.getDependencyHead();
-        while (head != null){
-            for (NLPNode node : head.getDependentList()) {
-                if(node.getID() != predicateID)
-                    list.add(node);
+        ancestor = curr.getDependencyHead();
+        while (ancestor != null){
+            for (NLPNode candidate: head.getDependentList()) {
+                if(candidate.getID() != predicateID)
+                    list.add(candidate);
             }
-            curr = head;
-            head = curr.getDependencyHead();
+            curr = ancestor;
+            ancestor = curr.getDependencyHead();
         }
         return list;
     }
